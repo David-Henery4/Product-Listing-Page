@@ -32,28 +32,31 @@ const getProductImage = (imagePath: string) => {
 const mobileImg = await getImage({
   src: getProductImage(mobileImgUrl),
   format: "webp",
-  width: 200,
-  height: 200,
+  width: 800,
+  height: 600,
 });
 
 const tabletImg = await getImage({
   src: getProductImage(tabletImgUrl),
   format: "webp",
-  width: 800,
-  height: 200,
+  width: 1200,
+  height: 600,
 });
 
 const desktopImg = await getImage({
   src: getProductImage(desktopImgUrl),
   format: "webp",
-  width: 800,
-  height: 200,
+  width: 1800,
+  height: 1200,
 });
 ---
 
 <picture>
-  <source media="(max-width: 799px)" srcset={mobileImg.src} />
-  <source media="(min-width: 800px)" srcset={tabletImg.src} />
+  <source media="(min-width: 768px)" srcset={tabletImg.src} />
   <source media="(min-width: 1024px)" srcset={desktopImg.src} />
-  <img class="w-full object-cover object-center" src={desktopImg.src} alt={alt} />
+  <img
+    class="w-full max-h-65 object-cover object-center"
+    src={mobileImg.src}
+    alt={alt}
+  />
 </picture>

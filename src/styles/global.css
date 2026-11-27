@@ -56,3 +56,7 @@
 @utility card-layout {
   grid-template-rows: auto 22px 22px auto;
 }
+
+@utility card-container {
+  grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+}
