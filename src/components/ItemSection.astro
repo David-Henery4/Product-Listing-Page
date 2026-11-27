@@ -1,7 +1,14 @@
 ---
+import dessertData from "../local-data/data.json"
+import { DessertCard } from "./dessert-items";
 ---
 
-<section>
-  <h1>Desserts</h1>
-  <div></div>
+<section class="w-full">
+  <h1 class="font-bold text-[40px] leading-[120%] text-rose-900">Desserts</h1>
+  <div class="mt-8 w-full grid gap-6">
+    {dessertData.map((dessertInfo) => {
+      return (
+      <DessertCard {...dessertInfo} />
+    )})}
+  </div>
 </section>

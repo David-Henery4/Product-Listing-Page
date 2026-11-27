@@ -1,0 +1,59 @@
+---
+import type { ImageMetadata } from "astro";
+import { getImage } from "astro:assets";
+
+interface Props {
+  mobileImgUrl: string;
+  tabletImgUrl: string;
+  desktopImgUrl: string;
+  alt: string;
+}
+
+const { mobileImgUrl, desktopImgUrl, alt, tabletImgUrl } = Astro.props;
+
+const images = import.meta.glob<{ default: ImageMetadata }>(
+  "/src/images/*.{jpeg,jpg,png,gif}",
+  {
+    eager: true,
+    import: "default",
+  },
+);
+
+const imageMap = Object.fromEntries(
+  Object.entries(images).map(([path, image]) => [path.split("/").pop(), image]),
+);
+
+const getProductImage = (imagePath: string) => {
+  const filename = imagePath.split("/").pop();
+  if (!filename) return;
+  return imageMap[filename];
+};
+
+const mobileImg = await getImage({
+  src: getProductImage(mobileImgUrl),
+  format: "webp",
+  width: 200,
+  height: 200,
+});
+
+const tabletImg = await getImage({
+  src: getProductImage(tabletImgUrl),
+  format: "webp",
+  width: 800,
+  height: 200,
+});
+
+const desktopImg = await getImage({
+  src: getProductImage(desktopImgUrl),
+  format: "webp",
+  width: 800,
+  height: 200,
+});
+---
+
+<picture>
+  <source media="(max-width: 799px)" srcset={mobileImg.src} />
+  <source media="(min-width: 800px)" srcset={tabletImg.src} />
+  <source media="(min-width: 1024px)" srcset={desktopImg.src} />
+  <img class="w-full object-cover object-center" src={desktopImg.src} alt={alt} />
+</picture>

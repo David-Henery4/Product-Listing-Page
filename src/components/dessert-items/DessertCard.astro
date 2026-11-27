@@ -1,0 +1,41 @@
+---
+import cartIcon from "../../images/icon-add-to-cart.svg";
+import CustomImg from "../custom-image/CustomImg.astro";
+import { Image } from "astro:assets";
+interface Props {
+  name: string;
+  image: {
+    thumbnail: string;
+    mobile: string;
+    tablet: string;
+    desktop: string;
+  };
+  category: string;
+  price: number;
+}
+const { name, category, image, price } = Astro.props;
+---
+
+<div class="grid card-layout">
+  <div class="row-start-1 row-end-3 rounded-lg overflow-hidden col-start-1 -col-end-1">
+    <CustomImg
+      mobileImgUrl=`${image.mobile}`
+      tabletImgUrl=`${image.tablet}`
+      desktopImgUrl=`${image.desktop}`
+      alt=`Fully made dessert: ${name}`
+    />
+  </div>
+
+  <div class="row-start-2 row-end-4 col-start-1 -col-end-1 grid place-items-center">
+    <button class="px-7 py-3 inline-flex items-center gap-2 rounded-full bg-white text-rose-900 border border-rose-400 hover:cursor-pointer">
+      <Image src={cartIcon} alt="Add To Cart Icon" />
+      Add to Cart
+    </button>
+  </div>
+
+  <div class="mt-4 flex flex-col justify-center items-start gap-1 row-start-4 row-end-5">
+    <p class="text-sm font-normal text-rose-500">{category}</p>
+    <p class="font-semibold text-base text-rose-900">{name}</p>
+    <p class="font-semibold text-base text-red">{price}</p>
+  </div>
+</div>
