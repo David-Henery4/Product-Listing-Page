@@ -27,6 +27,8 @@
 
   /* Max content width */
   --container-max-width: 1220px;
+
+  --breakpoint-laptop: 61.25em; /* 980px */
 }
 
 @utility grid-layout {
@@ -35,17 +37,17 @@
     minmax(var(--gutter-mobile), 1fr)
     minmax(0, var(--container-max-width))
     minmax(var(--gutter-mobile), 1fr);
-  @media (width >= 424px) {
+  /* @media (width >= 424px) {
     grid-template-columns:
       minmax(var(--gutter-tablet), 1fr)
       minmax(0, var(--container-max-width))
       minmax(var(--gutter-tablet), 1fr);
-  }
-  @media (width >= 768px) {
+  } */
+  @media (width >= 728px) {
     grid-template-columns:
-      minmax(var(--gutter-tablet-lg), 1fr)
+      minmax(var(--gutter-tablet), 1fr)
       minmax(0, var(--container-max-width))
-      minmax(var(--gutter-tablet-lg), 1fr);
+      minmax(var(--gutter-tablet), 1fr);
   }
 }
 
@@ -58,5 +60,5 @@
 }
 
 @utility card-container {
-  grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(208px, 100%), 1fr));
 }
