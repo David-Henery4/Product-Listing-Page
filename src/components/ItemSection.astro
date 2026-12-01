@@ -5,9 +5,11 @@ import { DessertCard } from "./dessert-items";
 
 <section class="w-full laptop:col-start-1 laptop:col-end-9">
   <h1 class="font-bold text-[40px] leading-[120%] text-rose-900">Desserts</h1>
-  <div class="mt-8 w-full grid card-container gap-6">
+  <div class="productsContainer mt-8 w-full grid card-container gap-6">
     {dessertData.map((dessertInfo) => {
       return <DessertCard {...dessertInfo} />;
     })}
   </div>
 </section>
+
+<script src="../scripts/cartScript"></script>

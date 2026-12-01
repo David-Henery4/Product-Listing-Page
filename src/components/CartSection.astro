@@ -1,29 +1,23 @@
 ---
 import { Image } from "astro:assets";
 import emptyCartIllustration from "../images/illustration-empty-cart.svg";
+import { CartItems, CartFooter, EmptyCart } from "./cart-items";
 ---
 
-<section class="w-full p-6 bg-white rounded-xl laptop:col-start-9 laptop:col-end-13">
+<section class="w-full h-fit p-6 bg-white rounded-xl laptop:col-start-9 laptop:col-end-13">
   <div>
     <h2 class="text-2xl font-bold text-red">
-      Your cart
-      <span>(0)</span>
+      Your cart (<span id="cart-count">0</span>)
     </h2>
   </div>
 
   <div class="mt-6">
-    <div class="w-full grid place-items-center">
-      <div>
-        <Image
-          src={emptyCartIllustration}
-          alt={
-            "Illustration of a piece of cake to represent a empty shopping cart"
-          }
-        />
-      </div>
-      <p class="mt-4 font-semibold text-sm text-rose-500 text-center">
-        Your added items will appear here
-      </p>
-    </div>
+    
+    <!-- <EmptyCart/> -->
+
+    <CartItems />
+
+    <CartFooter/>
+
   </div>
 </section>

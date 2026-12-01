@@ -1,0 +1,16 @@
+---
+import { Image } from "astro:assets";
+import emptyCartIllustration from "../../images/illustration-empty-cart.svg";
+---
+
+<div class="w-full grid place-items-center">
+  <div>
+    <Image
+      src={emptyCartIllustration}
+      alt={"Illustration of a piece of cake to represent a empty shopping cart"}
+    />
+  </div>
+  <p class="mt-4 font-semibold text-sm text-rose-500 text-center">
+    Your added items will appear here
+  </p>
+</div>

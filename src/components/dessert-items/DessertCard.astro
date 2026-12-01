@@ -12,8 +12,9 @@ interface Props {
   };
   category: string;
   price: number;
+  id: string;
 }
-const { name, category, image, price } = Astro.props;
+const { name, category, image, price, id } = Astro.props;
 ---
 
 <div class="grid card-layout">
@@ -27,7 +28,12 @@ const { name, category, image, price } = Astro.props;
   </div>
 
   <div class="row-start-2 row-end-4 col-start-1 -col-end-1 grid place-items-center">
-    <button class="px-7 py-2.5 inline-flex items-center gap-2 rounded-full bg-white text-rose-900 border border-rose-400 hover:cursor-pointer">
+    <button
+      data-id={id}
+      data-name={name}
+      data-price={price}
+      class="product-btn px-7 py-2.5 inline-flex items-center gap-2 rounded-full bg-white text-rose-900 border border-rose-400 hover:cursor-pointer"
+    >
       <Image src={cartIcon} alt="Add To Cart Icon" />
       Add to Cart
     </button>
