@@ -2,7 +2,10 @@
 import { Image } from "astro:assets";
 import emptyCartIllustration from "../images/illustration-empty-cart.svg";
 import { CartItems, CartFooter, EmptyCart } from "./cart-items";
+import ConfirmationModal from "./modal/ConfirmationModal.astro";
 ---
+
+<ConfirmationModal/>
 
 <section class="w-full h-fit p-6 bg-white rounded-xl laptop:col-start-9 laptop:col-end-13">
   <div>
@@ -12,7 +15,7 @@ import { CartItems, CartFooter, EmptyCart } from "./cart-items";
   </div>
 
   <div class="mt-6">
-    
+
     <!-- <EmptyCart/> -->
 
     <CartItems />
