@@ -1,4 +1,5 @@
 ---
+import formatCurrency from "../../helpers/formatCurrency";
 import cartIcon from "../../images/icon-add-to-cart.svg";
 import CustomImg from "../custom-image/CustomImg.astro";
 import { Image } from "astro:assets";
@@ -32,6 +33,7 @@ const { name, category, image, price, id } = Astro.props;
       data-id={id}
       data-name={name}
       data-price={price}
+      data-thumbnail={image.thumbnail}
       class="product-btn px-7 py-2.5 inline-flex items-center gap-2 rounded-full bg-white text-rose-900 border border-rose-400 hover:cursor-pointer"
     >
       <Image src={cartIcon} alt="Add To Cart Icon" />
@@ -42,6 +44,6 @@ const { name, category, image, price, id } = Astro.props;
   <div class="mt-4 flex flex-col justify-center items-start gap-1 row-start-4 row-end-5">
     <p class="text-sm font-normal text-rose-500">{category}</p>
     <p class="font-semibold text-base text-rose-900">{name}</p>
-    <p class="font-semibold text-base text-red">{price}</p>
+    <p class="font-semibold text-base text-red">{formatCurrency(price)}</p>
   </div>
 </div>

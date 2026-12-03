@@ -1,13 +1,30 @@
 ---
 import "../styles/global.css";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import {CartSection, ItemSection} from "../components";
-import  ConfirmationModal from "../components/modal/ConfirmationModal.astro";
+import { ItemSection } from "../components";
+import Cart from "../components/Cart";
+import { Image } from "astro:assets";
+import emptyCartIllustration from "../images/illustration-empty-cart.svg";
 ---
 
 <BaseLayout>
   <main class="w-full py-6 col-content grid gap-8 laptop:grid-cols-12 laptop:gap-8">
-    <ItemSection/>
-    <CartSection/>
+    <ItemSection />
+    <Cart client:load>
+      <div class="w-full grid place-items-center">
+        <div>
+          <Image
+            src={emptyCartIllustration}
+            alt={
+              "Illustration of a piece of cake to represent a empty shopping cart"
+            }
+          />
+        </div>
+        <p class="mt-4 font-semibold text-sm text-rose-500 text-center">
+          Your added items will appear here
+        </p>
+      </div>
+    </Cart>
+    <!-- <CartSection/> -->
   </main>
 </BaseLayout>
