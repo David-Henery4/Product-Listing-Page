@@ -1,6 +1,8 @@
 import confirmedIcon from "../../images/icon-order-confirmed.svg";
 import { useStore } from "@nanostores/react";
-import { cartItems, cartCount } from "../../stores/cartStore";
+import { cartItems, cartTotal } from "../../stores/cartStore";
+import ConfirmedItem from "./ConfirmedItem";
+import formatCurrency from "../../helpers/formatCurrency";
 
 type ConfirmationModalProps = {
   dialogRef: React.RefObject<HTMLDialogElement | null>;
@@ -8,6 +10,8 @@ type ConfirmationModalProps = {
 
 const ConfirmationModal = ({ dialogRef }: ConfirmationModalProps) => {
   const items = useStore(cartItems);
+  const total = useStore(cartTotal);
+
   return (
     <dialog
       ref={dialogRef}
@@ -30,42 +34,29 @@ const ConfirmationModal = ({ dialogRef }: ConfirmationModalProps) => {
 
         <div className="w-full p-6 bg-rose-50 rounded-lg">
           <ul className="w-full">
-            <li className="py-4 first:pt-0 border-b border-rose-100">
-              {/* <ConfirmedItem
-            name="Vanilla Bean Crème Brûlée"
-            price="7.00"
-            quantity="4"
-            thumbnail={placeholderThumbnail}
-            total="28.00"
-          /> */}
-            </li>
-            <li className="py-4 first:pt-0 border-b border-rose-100">
-              {/* <ConfirmedItem
-            name="Vanilla Panna Cotta"
-            price="6.50"
-            quantity="2"
-            thumbnail={placeholderThumbnail}
-            total="13.00"
-          /> */}
-            </li>
+            {items.map((itemData, i) => {
+              return (
+                <li key={i} className="py-4 first:pt-0 border-b border-rose-100">
+                  <ConfirmedItem {...itemData} />
+                </li>
+              );
+            })}
           </ul>
 
           <div className="mt-6 flex justify-between items-center gap-2">
             <h3 className="text-sm text-rose-900 font-normal">Order Total</h3>
-            <p className="text-2xl text-rose-900 font-bold">$46.50</p>
+            <p className="text-2xl text-rose-900 font-bold">
+              {formatCurrency(total)}
+            </p>
           </div>
         </div>
 
-        <button onClick={() => dialogRef.current?.close()} className="w-full rounded-full p-4 text-base font-semibold text-white bg-red hover:cursor-pointer">
+        <button
+          onClick={() => dialogRef.current?.close()}
+          className="w-full rounded-full p-4 text-base font-semibold text-white bg-red hover:cursor-pointer"
+        >
           Start New Order
         </button>
-        {/* <button
-      commandfor="my-dialog"
-      command="close"
-      className="w-full rounded-full p-4 text-base font-semibold text-white bg-red hover:cursor-pointer"
-    >
-      Start New Order
-    </button> */}
       </div>
     </dialog>
   );

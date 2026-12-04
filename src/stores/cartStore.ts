@@ -1,5 +1,6 @@
 import { persistentAtom } from "@nanostores/persistent";
 import { computed } from "nanostores";
+import { getProductImage } from "../utils/resolveImage";
 
 export type CartItem = {
   id: string;
@@ -16,6 +17,9 @@ export const cartItems = persistentAtom<CartItem[]>("shopping-cart", [], {
 
 // Add an item
 export function addToCart(product: Omit<CartItem, "quantity">) {
+  const reslovedThumbnail = getProductImage(product.thumbnail);
+  if (!reslovedThumbnail) return;
+
   const currentCart = cartItems.get();
 
   const existingItem = currentCart.find((item) => item.id === product.id);
@@ -29,7 +33,10 @@ export function addToCart(product: Omit<CartItem, "quantity">) {
       ),
     );
   } else {
-    cartItems.set([...currentCart, { ...product, quantity: 1 }]);
+    cartItems.set([
+      ...currentCart,
+      { ...product, thumbnail: reslovedThumbnail, quantity: 1 },
+    ]);
   }
 }
 
@@ -62,4 +69,3 @@ export const cartCount = computed(cartItems, (items) =>
 export const cartTotal = computed(cartItems, (items) =>
   items.reduce((total, item) => total + item.price * item.quantity, 0),
 );
-
