@@ -5,8 +5,17 @@ const productsContainerElement = document.querySelector(".productsContainer");
 const cartCountElement = document.getElementById("cart-count");
 const cartItemsContainer = document.getElementById("cart-items-container");
 const emptyCartContainer = document.getElementById("empty-cart-container");
+// Confirm Order button
+const confirmBtn = document.getElementById("confirm-btn")
+const dialogModal = document.getElementById("dialog-modal")
 
-
+confirmBtn?.addEventListener("click", () => {
+  console.log("1: clicked")
+  if (!(dialogModal instanceof HTMLDialogElement))return
+  dialogModal.showModal()
+  console.log(dialogModal)
+  console.log("2: clicked")
+})
 
 productsContainerElement?.addEventListener("click", (e) => {
   if (!(e.target instanceof HTMLButtonElement)) return;
@@ -16,11 +25,6 @@ productsContainerElement?.addEventListener("click", (e) => {
   const { id, name, price, thumbnail } = productBtn.dataset;
 
   if (!id || !name || !price || !thumbnail) return;
-
-  console.log("id: ", id);
-  console.log("name: ", name);
-  console.log("price: ", price);
-  console.log("thumb: ", thumbnail);
 
   addToCart({
     id,

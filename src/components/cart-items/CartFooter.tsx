@@ -2,7 +2,11 @@ import formatCurrency from "../../helpers/formatCurrency";
 import { cartTotal} from "../../stores/cartStore";
 import { useStore } from "@nanostores/react";
 
-const CartFooter = () => {
+type CartFooterProps = {
+  dialogRef: React.RefObject<HTMLDialogElement | null>;
+};
+
+const CartFooter = ({dialogRef}:CartFooterProps) => {
   const total = useStore(cartTotal)
   return (
     <div className="w-full mt-6 grid gap-6">
@@ -25,6 +29,8 @@ const CartFooter = () => {
 
       <div>
         <button
+          id="confirm-btn"
+          onClick={() => dialogRef.current?.showModal()}
           // command="show-modal"
           // commandfor="my-dialog"
           className="w-full rounded-full p-4 text-base font-semibold text-white bg-red hover:cursor-pointer"
