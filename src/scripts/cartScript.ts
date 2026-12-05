@@ -1,21 +1,7 @@
-import { addToCart, cartCount } from "../stores/cartStore";
+import { addToCart, cartCount, cartItems } from "../stores/cartStore";
 
 const productsContainerElement = document.querySelector(".productsContainer");
-// Cart UI
-const cartCountElement = document.getElementById("cart-count");
-const cartItemsContainer = document.getElementById("cart-items-container");
-const emptyCartContainer = document.getElementById("empty-cart-container");
-// Confirm Order button
-const confirmBtn = document.getElementById("confirm-btn")
-const dialogModal = document.getElementById("dialog-modal")
-
-confirmBtn?.addEventListener("click", () => {
-  console.log("1: clicked")
-  if (!(dialogModal instanceof HTMLDialogElement))return
-  dialogModal.showModal()
-  console.log(dialogModal)
-  console.log("2: clicked")
-})
+const dessertCardImage = document.querySelectorAll(".dessert-image");
 
 productsContainerElement?.addEventListener("click", (e) => {
   if (!(e.target instanceof HTMLButtonElement)) return;
@@ -30,32 +16,21 @@ productsContainerElement?.addEventListener("click", (e) => {
     id,
     name,
     price: Number(price),
-    thumbnail
-  })
-})
+    thumbnail,
+  });
+});
 
-// empty-cart-container
-// cart-items-container
 
-function updateCartItemTotalUI(count: string) {
-  if (cartCountElement){
-    cartCountElement.textContent = count
-  }  
-}
-
-function updateCartItemsList (count: number){
-  if (cartItemsContainer && emptyCartContainer) {
-    if (count > 0){
-      cartItemsContainer.style.display = "block"
-      emptyCartContainer.style.display = "none"
-    } else {
-      cartItemsContainer.style.display = "none"
-      emptyCartContainer.style.display = "block"
+cartItems.subscribe((items) => {
+  [...dessertCardImage].map((imageContainerElement) => {
+    if (!(imageContainerElement instanceof HTMLDivElement)) return;
+    const {id} = imageContainerElement.dataset
+    if (!id) return
+    const currentItem = items.find((activeItem) => activeItem.id === id)
+    if (!currentItem){
+      imageContainerElement.style.border = "2px solid #fff";
+      return; 
     }
-  }
-}
-
-cartCount.subscribe((count) => {
-  updateCartItemTotalUI(String(count));
-  updateCartItemsList(count)
+    imageContainerElement.style.border = "2px solid hsl(14 86% 42%)";
+  })
 })

@@ -16,10 +16,14 @@ interface Props {
   id: string;
 }
 const { name, category, image, price, id } = Astro.props;
+import ItemBtn from "./ItemBtn";
 ---
 
 <div class="grid card-layout">
-  <div class="row-start-1 row-end-3 rounded-lg overflow-hidden col-start-1 -col-end-1">
+  <div
+    data-id={id}
+    class="dessert-image border-2 border-white row-start-1 row-end-3 rounded-lg overflow-hidden col-start-1 -col-end-1"
+  >
     <CustomImg
       mobileImgUrl=`${image.mobile}`
       tabletImgUrl=`${image.tablet}`
@@ -29,16 +33,18 @@ const { name, category, image, price, id } = Astro.props;
   </div>
 
   <div class="row-start-2 row-end-4 col-start-1 -col-end-1 grid place-items-center">
-    <button
-      data-id={id}
-      data-name={name}
-      data-price={price}
-      data-thumbnail={image.thumbnail}
-      class="product-btn px-7 py-2.5 inline-flex items-center gap-2 rounded-full bg-white text-rose-900 border border-rose-400 hover:cursor-pointer"
-    >
-      <Image src={cartIcon} alt="Add To Cart Icon" />
-      Add to Cart
-    </button>
+    <ItemBtn client:load itemId={id} itemName={name}>
+      <button
+        data-id={id}
+        data-name={name}
+        data-price={price}
+        data-thumbnail={image.thumbnail}
+        class="product-btn px-7 py-2.5 inline-flex items-center gap-2 rounded-full bg-white text-rose-900 border border-rose-400 hover:cursor-pointer"
+      >
+        <Image src={cartIcon} alt="Add To Cart Icon" />
+        Add to Cart
+      </button>
+    </ItemBtn>
   </div>
 
   <div class="mt-4 flex flex-col justify-center items-start gap-1 row-start-4 row-end-5">

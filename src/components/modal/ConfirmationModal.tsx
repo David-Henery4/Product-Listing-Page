@@ -1,6 +1,6 @@
 import confirmedIcon from "../../images/icon-order-confirmed.svg";
 import { useStore } from "@nanostores/react";
-import { cartItems, cartTotal } from "../../stores/cartStore";
+import { cartItems, cartTotal, clearCart } from "../../stores/cartStore";
 import ConfirmedItem from "./ConfirmedItem";
 import formatCurrency from "../../helpers/formatCurrency";
 
@@ -11,6 +11,11 @@ type ConfirmationModalProps = {
 const ConfirmationModal = ({ dialogRef }: ConfirmationModalProps) => {
   const items = useStore(cartItems);
   const total = useStore(cartTotal);
+
+  const handleConfirmation = () => {
+    dialogRef.current?.close();
+    clearCart()
+  }
 
   return (
     <dialog
@@ -52,7 +57,7 @@ const ConfirmationModal = ({ dialogRef }: ConfirmationModalProps) => {
         </div>
 
         <button
-          onClick={() => dialogRef.current?.close()}
+          onClick={handleConfirmation}
           className="w-full rounded-full p-4 text-base font-semibold text-white bg-red hover:cursor-pointer"
         >
           Start New Order
