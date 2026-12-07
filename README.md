@@ -33,8 +33,8 @@ Users are able to:
 
 ### Links
 
-- Solution URL: [Add solution URL here](https://your-solution-url.com)
-- Live Site URL: [Add live site URL here](https://your-live-site-url.com)
+- Solution URL: [Frontend Mentor Solution](https://www.frontendmentor.io/challenges/product-list-with-cart-5MmqLVAp_d)
+- Live Site URL: [Product Listing Page](https://product-desserts-listing-page.netlify.app/)
 
 ## My process
 
@@ -47,7 +47,7 @@ Users are able to:
 - Mobile-first workflow
 - [AstroJS](https://astro.build/) - Javascript Framework
 - [React](https://reactjs.org/) - JS library
-- [TailindCSS](https://tailwindcss.com/) - CSS Utility library
+- [TailwindCSS](https://tailwindcss.com/) - CSS Utility library
 
 
 ### What I learned
